@@ -1,0 +1,22 @@
+{
+  "data": "2026-12-20",
+  "tarefa": "atualizar Next.js 14.2.5 para 16.5.3",
+  "ferramenta": "ClaudeCode",
+  "branch": "agent/next-16",
+  "arquivos_alterados": [
+    ".eslintrc.json",
+    "components/cookie-banner.tsx",
+    "next.config.js",
+    "package.json",
+    "tsconfig.json",
+    "eslint.config.mjs"
+  ],
+  "checklist_ambiente": "ok (Node 24 na Vercel; testes locais com Node 25)",
+  "testes": "depois tsc 0 lint 0 build 0 ",
+  "tentativas": 1,
+  "escalonamento": "não",
+  "commit_hash": "ver PR",
+  "validacao_pre_deploy": "não executado (sem deploy)",
+  "deploy": "não",
+  "observacao": "HTML de todas as páginas comparado antes e depois; detalhes no PR"
+}

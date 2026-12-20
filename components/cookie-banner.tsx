@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 
 const STORAGE_KEY = 'cookie-consent.v1'
 
@@ -40,6 +40,13 @@ function writeConsent(consent: Consent): void {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(consent))
 }
 
+const semAssinatura = () => () => {}
+
+/** Ainda não escolheu? */
+function faltaDecidir(): boolean {
+  return readConsent().decidedAt === null
+}
+
 type Strings = {
   title: string
   body: string
@@ -70,19 +77,14 @@ type CookieBannerProps = {
 
 export function CookieBanner(props: CookieBannerProps) {
   const strings = { ...DEFAULT_STRINGS, ...(props.strings ?? {}) }
-  const [open, setOpen] = useState(false)
+  // No servidor é sempre false: o banner só aparece depois de ler o navegador.
+  const pendente = useSyncExternalStore(semAssinatura, faltaDecidir, () => false)
+  const [fechado, setFechado] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const [analytics, setAnalytics] = useState(false)
   const [marketing, setMarketing] = useState(false)
 
-  useEffect(() => {
-    const consent = readConsent()
-    setOpen(consent.decidedAt === null)
-    setAnalytics(consent.analytics)
-    setMarketing(consent.marketing)
-  }, [])
-
-  if (!open) return null
+  if (!pendente || fechado) return null
 
   const decide = (next: { analytics: boolean; marketing: boolean }) => {
     writeConsent({
@@ -91,7 +93,7 @@ export function CookieBanner(props: CookieBannerProps) {
       marketing: next.marketing,
       decidedAt: new Date().toISOString(),
     })
-    setOpen(false)
+    setFechado(true)
   }
 
   return (

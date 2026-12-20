@@ -2,11 +2,11 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  eslint: {
-    // Lint roda no CI (pnpm lint); não bloqueia o build/deploy.
-    ignoreDuringBuilds: true,
-  },
   images: {
+    // O 16 guarda imagens otimizadas por 4 h; 60 s é o comportamento do 14.
+    minimumCacheTTL: 60,
+    // O 16 só aceita as qualidades listadas; a foto da página inicial usa 95.
+    qualities: [75, 95],
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [],
   },
