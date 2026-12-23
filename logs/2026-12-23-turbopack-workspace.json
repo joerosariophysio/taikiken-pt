@@ -1,0 +1,15 @@
+{
+  "data": "2026-12-23",
+  "tarefa": "montar o site dentro da pasta com pnpm-workspace.yaml (turbopack.root)",
+  "ferramenta": "ClaudeCode",
+  "branch": "agent/turbopack-workspace",
+  "arquivos_alterados": ["next.config.js"],
+  "checklist_ambiente": "ok (Node 25 local)",
+  "testes": "não configurado; tipos, lint e build passam no workspace e com o site sozinho",
+  "tentativas": 1,
+  "escalonamento": "não",
+  "commit_hash": "ver PR",
+  "validacao_pre_deploy": "não executado (sem deploy)",
+  "deploy": "não",
+  "observacao": "Configuração em função assíncrona com import(), porque o lint do site proíbe require. HTML das páginas igual ao de antes."
+}

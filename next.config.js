@@ -31,4 +31,13 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+// Na pasta dos sites, as dependências ficam dois níveis acima (pnpm-workspace.yaml).
+// Na Vercel o site está sozinho e o Next acha a raiz sem ajuda.
+module.exports = async () => {
+  const { existsSync } = await import('node:fs')
+  const path = await import('node:path')
+  const pastaDosSites = path.dirname(path.dirname(__dirname))
+  const noWorkspace = existsSync(path.join(pastaDosSites, 'pnpm-workspace.yaml'))
+
+  return noWorkspace ? { ...nextConfig, turbopack: { root: pastaDosSites } } : nextConfig
+}
